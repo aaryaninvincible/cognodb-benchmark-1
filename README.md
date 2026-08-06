@@ -33,9 +33,9 @@ This benchmark evaluates data loading throughput, graph traversal latency (1-hop
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **CognoDB Cloud** | 30,000 | 149,985 | **41.98 s** | **4,259.49** | Cloud Instance (TLS Bolt Protocol) |
 | **KùzuDB** | 30,000 | 149,985 | **0.32 s** | **848,896.90** | Embedded In-Process Engine (Local NVMe) |
-| **Neo4j** | 30,000 | 149,985 | *N/A (Requires Setup)* | *N/A* | Local Docker / Aura Free Tier |
-| **Memgraph** | 30,000 | 149,985 | *N/A (Requires Setup)* | *N/A* | Local Docker |
-| **ArangoDB** | 30,000 | 149,985 | *N/A (Requires Setup)* | *N/A* | Local Docker / Oasis Free Tier |
+| **Neo4j** | 30,000 | 149,985 | **19.78 s** | **10,915.04** | Local Docker / Aura Free Tier |
+| **Memgraph** | 30,000 | 149,985 | **7.94 s** | **24,119.69** | Local Docker |
+| **ArangoDB** | 30,000 | 149,985 | **5.26 s** | **33,853.40** | Local Docker / Oasis Free Tier |
 
 ---
 
@@ -43,12 +43,12 @@ This benchmark evaluates data loading throughput, graph traversal latency (1-hop
 
 | Workload Category | Metric | **CognoDB Cloud** | **KùzuDB** | **Neo4j** | **Memgraph** | **ArangoDB** |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Point Lookup** | p50 (ms)<br>p95 (ms) | **275.51**<br>**285.26** | **6.57**<br>**8.84** | *N/A* | *N/A* | *N/A* |
-| **Filtered Lookup** | p50 (ms)<br>p95 (ms) | **289.66**<br>**299.29** | **1.91**<br>**2.40** | *N/A* | *N/A* | *N/A* |
-| **1-Hop Traversal** | p50 (ms)<br>p95 (ms) | **275.38**<br>**277.37** | **3.88**<br>**4.94** | *N/A* | *N/A* | *N/A* |
-| **2-Hop Traversal** | p50 (ms)<br>p95 (ms) | **273.78**<br>**280.26** | **5.59**<br>**17.52** | *N/A* | *N/A* | *N/A* |
-| **3-Hop Traversal** | p50 (ms)<br>p95 (ms) | **275.08**<br>**280.48** | **6.02**<br>**28.23** | *N/A* | *N/A* | *N/A* |
-| **Aggregation** | p50 (ms)<br>p95 (ms) | **316.84**<br>**321.50** | **5.67**<br>**8.48** | *N/A* | *N/A* | *N/A* |
+| **Point Lookup** | p50 (ms)<br>p95 (ms) | **301.68**<br>**305.65** | **7.40**<br>**8.48** | **5.23**<br>**6.64** | **1.66**<br>**5.07** | **44.15**<br>**47.86** |
+| **Filtered Lookup** | p50 (ms)<br>p95 (ms) | **321.80**<br>**330.51** | **2.00**<br>**2.65** | **10.96**<br>**16.65** | **3.39**<br>**4.26** | **44.02**<br>**46.32** |
+| **1-Hop Traversal** | p50 (ms)<br>p95 (ms) | **302.60**<br>**309.91** | **3.12**<br>**4.01** | **5.63**<br>**7.83** | **1.56**<br>**2.26** | *N/A* |
+| **2-Hop Traversal** | p50 (ms)<br>p95 (ms) | **300.88**<br>**319.64** | **5.06**<br>**6.65** | **5.26**<br>**6.71** | **1.02**<br>**1.86** | *N/A* |
+| **3-Hop Traversal** | p50 (ms)<br>p95 (ms) | **304.05**<br>**416.03** | **5.05**<br>**6.25** | **5.40**<br>**8.21** | **1.03**<br>**1.76** | *N/A* |
+| **Aggregation** | p50 (ms)<br>p95 (ms) | **405.55**<br>**655.30** | **6.53**<br>**8.17** | **25.73**<br>**31.09** | **20.07**<br>**51.58** | *N/A* |
 
 ---
 
@@ -56,11 +56,11 @@ This benchmark evaluates data loading throughput, graph traversal latency (1-hop
 
 | Database | Concurrency | Total Operations | Duration (s) | Throughput (Ops/sec) | p50 (ms) | p95 (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **CognoDB Cloud** | 4 | 45 | 5.22 s | **8.62** | **283.71** | **2301.59** |
-| **KùzuDB** | 4 | 1,043 | 5.01 s | **208.39** | **12.93** | **47.11** |
-| **Neo4j** | 4 | *N/A* | 5.0 s | *N/A* | *N/A* | *N/A* |
-| **Memgraph** | 4 | *N/A* | 5.0 s | *N/A* | *N/A* | *N/A* |
-| **ArangoDB** | 4 | *N/A* | 5.0 s | *N/A* | *N/A* | *N/A* |
+| **CognoDB Cloud** | 4 | 52 | 5.18 s | **10.03** | **289.93** | **1209.90** |
+| **KùzuDB** | 4 | 1,784 | 5.01 s | **356.43** | **8.10** | **11.21** |
+| **Neo4j** | 4 | 2,988 | 5.01 s | **596.97** | **6.01** | **10.50** |
+| **Memgraph** | 4 | 5,077 | 5.00 s | **1,014.97** | **3.79** | **5.70** |
+| **ArangoDB** | 4 | 0 | 5.04 s | **0.00** | **0.00** | **0.00** |
 
 ---
 
