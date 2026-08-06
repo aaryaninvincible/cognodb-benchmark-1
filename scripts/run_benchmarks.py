@@ -173,7 +173,7 @@ class GraphBenchmarkRunner:
             while time.time() - start_time < duration_sec:
                 node_id = random.choice(self.sample_ids)
                 query = "MATCH (p:Person {id: $id})-[:KNOWS]->(f:Person) RETURN f.id, f.name LIMIT 20"
-                aql = "FOR p IN Person FILTER p.id == @id FOR v IN 1..1 OUTBOUND p KNOWS RETURN v LIMIT 20"
+                aql = "FOR p IN Person FILTER p.id == @id FOR v IN 1..1 OUTBOUND p KNOWS LIMIT 20 RETURN v"
                 st = time.perf_counter()
                 try:
                     self.execute_query(query, aql, {"id": node_id})
@@ -241,36 +241,44 @@ class GraphBenchmarkRunner:
         def gen_1hop():
             target_id = random.choice(self.sample_ids)
             cypher = "MATCH (p:Person {id: $id})-[:KNOWS]->(f:Person) RETURN f.id, f.name, f.age LIMIT 50"
-            aql = "FOR p IN Person FILTER p.id == @id FOR v IN 1..1 OUTBOUND p KNOWS LIMIT 50 RETURN {id: v.id, name: v.name, age: v.age}"
             return cypher, {"id": target_id}
+            
+        def aql_1hop():
+            return "FOR p IN Person FILTER p.id == @id FOR v IN 1..1 OUTBOUND p KNOWS LIMIT 50 RETURN {id: v.id, name: v.name, age: v.age}", {"id": random.choice(self.sample_ids)}
 
-        results["1_hop_traversal"] = self.benchmark_workload("1-Hop Traversal", gen_1hop)
+        results["1_hop_traversal"] = self.benchmark_workload("1-Hop Traversal", gen_1hop, aql_fn=aql_1hop)
 
         # 4. 2-Hop Traversal
         def gen_2hop():
             target_id = random.choice(self.sample_ids)
             cypher = "MATCH (p:Person {id: $id})-[:KNOWS*2]->(f2:Person) RETURN count(distinct f2) as neighbor_count"
-            aql = "FOR p IN Person FILTER p.id == @id FOR v IN 2..2 OUTBOUND p KNOWS RETURN DISTINCT v._key"
             return cypher, {"id": target_id}
+            
+        def aql_2hop():
+            return "FOR p IN Person FILTER p.id == @id FOR v IN 2..2 OUTBOUND p KNOWS RETURN DISTINCT v._key", {"id": random.choice(self.sample_ids)}
 
-        results["2_hop_traversal"] = self.benchmark_workload("2-Hop Traversal", gen_2hop)
+        results["2_hop_traversal"] = self.benchmark_workload("2-Hop Traversal", gen_2hop, aql_fn=aql_2hop)
 
         # 5. 3-Hop Traversal
         def gen_3hop():
             target_id = random.choice(self.sample_ids)
             cypher = "MATCH (p:Person {id: $id})-[:KNOWS*3]->(f3:Person) RETURN count(distinct f3) as distant_count"
-            aql = "FOR p IN Person FILTER p.id == @id FOR v IN 3..3 OUTBOUND p KNOWS RETURN DISTINCT v._key"
             return cypher, {"id": target_id}
+            
+        def aql_3hop():
+            return "FOR p IN Person FILTER p.id == @id FOR v IN 3..3 OUTBOUND p KNOWS RETURN DISTINCT v._key", {"id": random.choice(self.sample_ids)}
 
-        results["3_hop_traversal"] = self.benchmark_workload("3-Hop Traversal", gen_3hop, iterations=15)
+        results["3_hop_traversal"] = self.benchmark_workload("3-Hop Traversal", gen_3hop, aql_fn=aql_3hop, iterations=15)
 
         # 6. Aggregation
         def gen_aggregation():
             cypher = "MATCH (p:Person) WHERE p.age >= 25 WITH p.city AS city, AVG(p.age) AS avg_age, COUNT(p) AS count_p RETURN city, avg_age, count_p ORDER BY count_p DESC"
-            aql = "FOR p IN Person FILTER p.age >= 25 COLLECT city = p.city WITH OPTIONS {method: 'sorted'} AGGREGATE avg_age = AVG(p.age), count_p = COUNT(p) RETURN {city, avg_age, count_p}"
             return cypher, {}
+            
+        def aql_aggregation():
+            return "FOR p IN Person FILTER p.age >= 25 COLLECT city = p.city AGGREGATE avg_age = AVG(p.age), count_p = COUNT(p) SORT count_p DESC RETURN {city, avg_age, count_p}", {}
 
-        results["aggregation"] = self.benchmark_workload("Aggregation Latency", gen_aggregation)
+        results["aggregation"] = self.benchmark_workload("Aggregation Latency", gen_aggregation, aql_fn=aql_aggregation)
 
         # 7. Mixed Workload
         results["mixed_workload"] = self.benchmark_mixed_workload(duration_sec=5, concurrency=CONCURRENCY)
