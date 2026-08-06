@@ -1,0 +1,158 @@
+{
+  "KuzuDB": {
+    "point_lookup": {
+      "workload": "Point Lookup (by ID)",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 4.451,
+      "p95_ms": 6.93,
+      "mean_ms": 4.926,
+      "min_ms": 4.205,
+      "max_ms": 7.37,
+      "errors": 0
+    },
+    "filtered_lookup": {
+      "workload": "Filtered Lookup (age > 30 & city)",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 1.52,
+      "p95_ms": 1.987,
+      "mean_ms": 1.553,
+      "min_ms": 1.271,
+      "max_ms": 2.275,
+      "errors": 0
+    },
+    "1_hop_traversal": {
+      "workload": "1-Hop Traversal",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 2.736,
+      "p95_ms": 3.756,
+      "mean_ms": 4.378,
+      "min_ms": 1.992,
+      "max_ms": 50.95,
+      "errors": 0
+    },
+    "2_hop_traversal": {
+      "workload": "2-Hop Traversal",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 4.628,
+      "p95_ms": 45.222,
+      "mean_ms": 10.51,
+      "min_ms": 3.594,
+      "max_ms": 106.136,
+      "errors": 0
+    },
+    "3_hop_traversal": {
+      "workload": "3-Hop Traversal",
+      "status": "SUCCESS",
+      "iterations": 15,
+      "p50_ms": 4.603,
+      "p95_ms": 5.968,
+      "mean_ms": 4.72,
+      "min_ms": 3.587,
+      "max_ms": 6.099,
+      "errors": 0
+    },
+    "aggregation": {
+      "workload": "Aggregation Latency",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 4.193,
+      "p95_ms": 15.905,
+      "mean_ms": 5.849,
+      "min_ms": 3.897,
+      "max_ms": 19.19,
+      "errors": 0
+    },
+    "mixed_workload": {
+      "workload": "Mixed Workload Throughput",
+      "status": "SUCCESS",
+      "concurrency": 4,
+      "duration_sec": 5.0,
+      "total_ops": 2212,
+      "throughput_ops_per_sec": 442.11,
+      "p50_ms": 6.658,
+      "p95_ms": 8.395
+    }
+  },
+  "CognoDB Cloud": {
+    "point_lookup": {
+      "workload": "Point Lookup (by ID)",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 283.333,
+      "p95_ms": 286.421,
+      "mean_ms": 282.884,
+      "min_ms": 278.844,
+      "max_ms": 294.915,
+      "errors": 0
+    },
+    "filtered_lookup": {
+      "workload": "Filtered Lookup (age > 30 & city)",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 295.733,
+      "p95_ms": 299.593,
+      "mean_ms": 296.29,
+      "min_ms": 293.425,
+      "max_ms": 300.926,
+      "errors": 0
+    },
+    "1_hop_traversal": {
+      "workload": "1-Hop Traversal",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 283.768,
+      "p95_ms": 292.916,
+      "mean_ms": 288.642,
+      "min_ms": 279.706,
+      "max_ms": 429.811,
+      "errors": 0
+    },
+    "2_hop_traversal": {
+      "workload": "2-Hop Traversal",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 280.381,
+      "p95_ms": 283.629,
+      "mean_ms": 281.97,
+      "min_ms": 279.44,
+      "max_ms": 312.365,
+      "errors": 0
+    },
+    "3_hop_traversal": {
+      "workload": "3-Hop Traversal",
+      "status": "SUCCESS",
+      "iterations": 15,
+      "p50_ms": 282.514,
+      "p95_ms": 285.289,
+      "mean_ms": 282.413,
+      "min_ms": 279.608,
+      "max_ms": 285.95,
+      "errors": 0
+    },
+    "aggregation": {
+      "workload": "Aggregation Latency",
+      "status": "SUCCESS",
+      "iterations": 30,
+      "p50_ms": 324.424,
+      "p95_ms": 330.325,
+      "mean_ms": 325.632,
+      "min_ms": 318.288,
+      "max_ms": 360.495,
+      "errors": 0
+    },
+    "mixed_workload": {
+      "workload": "Mixed Workload Throughput",
+      "status": "SUCCESS",
+      "concurrency": 4,
+      "duration_sec": 5.28,
+      "total_ops": 58,
+      "throughput_ops_per_sec": 10.99,
+      "p50_ms": 286.69,
+      "p95_ms": 483.678
+    }
+  }
+}

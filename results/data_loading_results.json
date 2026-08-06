@@ -1,0 +1,23 @@
+{
+  "KuzuDB": {
+    "database": "KuzuDB",
+    "nodes": 30000,
+    "relationships": 149985,
+    "nodes_load_time_sec": 0.13,
+    "edges_load_time_sec": 0.18,
+    "total_wall_clock_load_time_sec": 0.32,
+    "throughput_edges_per_sec": 848896.9,
+    "timestamp": "2026-08-06 16:19:28"
+  },
+  "CognoDB Cloud": {
+    "database": "CognoDB Cloud",
+    "nodes": 30000,
+    "relationships": 149985,
+    "nodes_load_time_sec": 6.22,
+    "edges_load_time_sec": 35.21,
+    "total_wall_clock_load_time_sec": 41.98,
+    "throughput_edges_per_sec": 4259.49,
+    "overall_throughput_eps": 3572.63,
+    "timestamp": "2026-08-06 16:19:33"
+  }
+}
