@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PEOPLE_DIRECTORY, TEAMS, SKILLS_LIST } from '../data/talentData';
-import { Search, User, Sparkles, Briefcase, Users, ChevronRight } from 'lucide-react';
+import { Sparkles, Briefcase, Users } from 'lucide-react';
 
 export default function PeopleTab({ selectedPerson, onSelectPerson }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -25,7 +25,7 @@ export default function PeopleTab({ selectedPerson, onSelectPerson }) {
       </div>
 
       {/* Filters Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 16 }}>
+      <div className="filters-grid">
         <input
           type="text"
           value={searchTerm}
@@ -72,8 +72,8 @@ export default function PeopleTab({ selectedPerson, onSelectPerson }) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <div className="item-initials-badge">{p.initials}</div>
                     <div>
-                      <div style={{ fontSize: 14, fontWeight: 700, color: '#ffffff' }}>{p.name}</div>
-                      <div style={{ fontSize: 12, color: '#94a3b8' }}>{p.role}</div>
+                      <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>{p.name}</div>
+                      <div style={{ fontSize: 12, color: '#475569' }}>{p.role}</div>
                     </div>
                   </div>
                   <div style={{ fontSize: 11, color: '#64748b' }}>{p.team}</div>
@@ -88,35 +88,35 @@ export default function PeopleTab({ selectedPerson, onSelectPerson }) {
           {activePerson ? (
             <div className="space-y-5">
               {/* Profile Header */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14, paddingBottom: 16, borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                <div style={{ width: 48, height: 48, borderRadius: 12, background: 'linear-gradient(135deg, #4f46e5, #38bdf8)', color: '#ffffff', fontWeight: 800, fontSize: 18, display: 'flex', alignItems: 'center', justifyCenter: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14, paddingBottom: 16, borderBottom: '1px solid #e2e8f0' }}>
+                <div style={{ width: 48, height: 48, borderRadius: 12, background: 'linear-gradient(135deg, #4f46e5, #0284c7)', color: '#ffffff', fontWeight: 800, fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {activePerson.initials}
                 </div>
                 <div>
-                  <h2 style={{ fontSize: 18, fontWeight: 800, color: '#ffffff' }}>{activePerson.name}</h2>
-                  <div style={{ fontSize: 12, color: '#38bdf8', fontWeight: 600 }}>{activePerson.role}</div>
+                  <h2 style={{ fontSize: 18, fontWeight: 800, color: '#0f172a' }}>{activePerson.name}</h2>
+                  <div style={{ fontSize: 12, color: '#4f46e5', fontWeight: 600 }}>{activePerson.role}</div>
                   <div style={{ fontSize: 11, color: '#64748b' }}>{activePerson.team}</div>
                 </div>
               </div>
 
               {/* Bio */}
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', uppercase: 'uppercase', marginBottom: 6 }}>Summary</div>
-                <p style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.5, background: '#1a243b', padding: 12, borderRadius: 10, border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: 6 }}>Summary</div>
+                <p style={{ fontSize: 12, color: '#334155', lineHeight: 1.5, background: '#f8fafc', padding: 12, borderRadius: 10, border: '1px solid #e2e8f0' }}>
                   {activePerson.bio}
                 </p>
               </div>
 
               {/* Skills Matrix */}
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', uppercase: 'uppercase', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <Sparkles style={{ width: 14, height: 14, color: '#38bdf8' }} />
+                <div style={{ fontSize: 12, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <Sparkles style={{ width: 14, height: 14, color: '#0284c7' }} />
                   <span>Skills & Competency Ratings</span>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {activePerson.skills.map((s, idx) => (
                     <span key={idx} className="skill-tag">
-                      {s.name} <span style={{ color: '#fbbf24', marginLeft: 4 }}>L{s.level}</span>
+                      {s.name} <span style={{ color: '#d97706', marginLeft: 4 }}>L{s.level}</span>
                     </span>
                   ))}
                 </div>
@@ -124,15 +124,15 @@ export default function PeopleTab({ selectedPerson, onSelectPerson }) {
 
               {/* Projects */}
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', uppercase: 'uppercase', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <Briefcase style={{ width: 14, height: 14, color: '#fbbf24' }} />
+                <div style={{ fontSize: 12, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <Briefcase style={{ width: 14, height: 14, color: '#d97706' }} />
                   <span>Assigned Projects</span>
                 </div>
                 <div className="space-y-2">
                   {activePerson.projects.map((proj, idx) => (
-                    <div key={idx} style={{ background: '#1a243b', padding: 10, borderRadius: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '1px solid rgba(255,255,255,0.05)' }}>
-                      <span style={{ fontSize: 13, fontWeight: 700, color: '#ffffff' }}>{proj.title}</span>
-                      <span style={{ fontSize: 11, color: '#a5b4fc', background: 'rgba(99, 102, 241, 0.15)', padding: '2px 8px', borderRadius: 4 }}>{proj.role}</span>
+                    <div key={idx} style={{ background: '#f8fafc', padding: 10, borderRadius: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '1px solid #e2e8f0' }}>
+                      <span style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>{proj.title}</span>
+                      <span style={{ fontSize: 11, color: '#4338ca', background: '#e0e7ff', padding: '2px 8px', borderRadius: 4 }}>{proj.role}</span>
                     </div>
                   ))}
                 </div>
@@ -140,13 +140,13 @@ export default function PeopleTab({ selectedPerson, onSelectPerson }) {
 
               {/* Collaborators */}
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', uppercase: 'uppercase', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <Users style={{ width: 14, height: 14, color: '#10b981' }} />
+                <div style={{ fontSize: 12, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <Users style={{ width: 14, height: 14, color: '#059669' }} />
                   <span>Key Collaborators</span>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {activePerson.collaborators.map((collab, idx) => (
-                    <span key={idx} style={{ fontSize: 11, background: '#1a243b', color: '#cbd5e1', padding: '4px 10px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.05)' }}>
+                    <span key={idx} style={{ fontSize: 11, background: '#f1f5f9', color: '#334155', padding: '4px 10px', borderRadius: 6, border: '1px solid #e2e8f0' }}>
                       {collab}
                     </span>
                   ))}
