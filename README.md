@@ -7,6 +7,10 @@ A clean, reproducible, and standardized benchmark harness comparing **CognoDB Cl
 
 ---
 
+## Reading the results
+
+Start with the execution steps to reproduce the measurements. Compare latency only across equivalent queries and separate network time from database execution where possible.
+
 ## 📌 1. Project Overview & Database Selection
 
 This benchmark evaluates data loading throughput, graph traversal latency (1-hop, 2-hop, 3-hop), point lookups, indexed filtered lookups, aggregations, and concurrent mixed workloads across 5 graph database platforms.
